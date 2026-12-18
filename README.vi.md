@@ -1,9 +1,3 @@
-
----
-
-### 📄 `README.vi.md` (Tiếng Việt)
-
-```markdown
 # 🐧 LFS TUI
 
 [🇬🇧 English](README.md) | [🇻🇳 Tiếng Việt](README.vi.md)
