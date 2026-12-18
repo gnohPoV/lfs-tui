@@ -1,40 +1,41 @@
-# LFS TUI
+# 🐧 LFS TUI
 
-[English](README.md) | [Tiếng Việt](README.vi.md)
+[🇬🇧 English](README.md) | [🇻🇳 Tiếng Việt](README.vi.md)
 
 A terminal UI installer and step-runner for **Linux From Scratch** (LFS). It walks the book chapter by chapter, runs commands in order, streams output, and remembers where you stopped.
 
-> Early development — parser and chroot handling will need tuning against your book version.
+> ⚠️ Early development — parser and chroot handling will need tuning against your book version.
 
-## Features
+## ✨ Features
 
-- **Reads real LFS book XML** — parses chapters/sections from DocBook source.
-- **Two execution contexts** — host commands (`mount`, `parted`) run on host; build commands run in `chroot`.
-- **Resumable state** — `lfs.state.json` written after each completed step. Quit anytime, resume later.
-- **Live output** — stdout/stderr stream into log pane while a step runs.
-- **Stop runaway build** — `esc` kills the running subprocess.
-- **Next unfinished step** — `n` jumps to the next incomplete step.
+- 📖 **Reads real LFS book XML** — parses chapters/sections from DocBook source.
+- 🖥️ **Two execution contexts** — host commands (`mount`, `parted`) run on host; build commands run in `chroot`.
+- 💾 **Resumable state** — `lfs.state.json` written after each completed step. Quit anytime, resume later.
+- 📜 **Live output** — stdout/stderr stream into log pane while a step runs.
+- ⛔ **Stop runaway build** — `esc` kills the running subprocess.
+- ⏭️ **Next unfinished step** — `n` jumps to the next incomplete step.
 
-## Why a TUI
+## 🧱 Why a TUI
 
 Chapter 5–6 of the book is the wall: the cross-toolchain, built as non-root `lfs` user with exact flags. This tool keeps you on the path — shows what to run, runs it, remembers it's done.
 
-## Requirements
+## 📋 Requirements
 
-- **Linux host** (Gentoo LiveGUI, Ubuntu live, Arch, etc.) — `chroot` and `mount` are Linux-only.
-- **Python 3.11+**
-- **LFS book source** (DocBook XML).
+- 🐧 **Linux host** (Gentoo LiveGUI, Ubuntu live, Arch, etc.) — `chroot` and `mount` are Linux-only.
+- 🐍 **Python 3.11+**
+- 📚 **LFS book source** (DocBook XML).
 
-Windows is supported only for editing and testing the parser; a real build needs a Linux host.
+🪟 Windows is supported only for editing and testing the parser; a real build needs a Linux host.
 
-## Installation
+## 📦 Installation
 
 ```bash
 git clone https://github.com/<you>/lfs-tui.git
 cd lfs-tui
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .
+pip install -e
+```
 
 Get the LFS book:
 
@@ -49,7 +50,7 @@ sudo apt install xsltproc docbook-xsl
 cd ~/lfs-book && make
 ```
 
-Usage
+🚀 Usage
 
 ```bash
 sudo .venv/bin/lfs-tui \
@@ -57,7 +58,7 @@ sudo .venv/bin/lfs-tui \
   --book ~/lfs-book/book/book/index.xml
 ```
 
-One-time host prep the tool does not do for you (see book chapters 2–4):
+🧰 One-time host prep the tool does not do for you (see book chapters 2–4):
 
 ```bash
 export LFS=/mnt/lfs
@@ -71,16 +72,16 @@ sudo chown -v lfs $LFS
 
 Download source tarballs into $LFS/sources using the book's wget-list-systemd.
 
-Keys
+⌨️ Keys
 
 Key Action
-↑ / ↓ Walk step list
-r Run highlighted step
-n Jump to next unfinished step
-esc Kill running command
-q Quit (state saved)
+⬆️ / ⬇️ Walk step list
+▶️ r Run highlighted step
+⏭️ n Jump to next unfinished step
+⏹️ esc Kill running command
+🚪 q Quit (state saved)
 
-Language
+🌐 Language
 
 TUI picks interface language from LFS_TUI_LANG:
 
@@ -90,7 +91,7 @@ LFS_TUI_LANG=vi sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/bo
 
 Default: en. Supported: en, vi.
 
-Project layout
+🗂️ Project layout
 
 ```
 lfs-tui/
@@ -105,13 +106,13 @@ lfs-tui/
     └── i18n.py       # en / vi strings
 ```
 
-Known limits
+⚠️ Known limits
 
-· No shell escape yet — a real PTY inside the TUI is not wired up. Alt-tab to a terminal to poke around in the chroot.
-· No package download — fetch sources with the book's wget-list-systemd before starting.
-· No menuconfig helper — kernel configuration is yours to make.
-· Parser is heuristic — if steps look wrong, tweak the tag walk in book.py.
+· 🚫 No shell escape yet — a real PTY inside the TUI is not wired up. Alt-tab to a terminal to poke around in the chroot.
+· 📥 No package download — fetch sources with the book's wget-list-systemd before starting.
+· ⚙️ No menuconfig helper — kernel configuration is yours to make.
+· 🔧 Parser is heuristic — if steps look wrong, tweak the tag walk in book.py.
 
-License
+📄 License
 
 MIT
