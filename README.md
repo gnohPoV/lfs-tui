@@ -72,14 +72,15 @@ sudo chown -v lfs $LFS
 
 Download source tarballs into $LFS/sources using the book's wget-list-systemd.
 
-⌨️ Keys
+## ⌨️ Keys
 
-Key Action
-⬆️ / ⬇️ Walk step list
-▶️ r Run highlighted step
-⏭️ n Jump to next unfinished step
-⏹️ esc Kill running command
-🚪 q Quit (state saved)
+| Key | Action |
+|---|---|
+| `↑` / `↓` | Walk the step list |
+| `r` | Run the highlighted step |
+| `n` | Jump to the next unfinished step |
+| `esc` | Kill the running command |
+| `q` | Quit (state saved) |
 
 🌐 Language
 
