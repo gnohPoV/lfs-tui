@@ -49,7 +49,7 @@ sudo apt install xsltproc docbook-xsl
 cd ~/lfs-book && make
 ```
 
-🚀 Cách dùng
+## 🚀 Cách dùng
 ```bash
 sudo .venv/bin/lfs-tui \
   --root /mnt/lfs \
@@ -64,7 +64,7 @@ sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/book/index.xml --l
 ```
 Mặc định: en. Hỗ trợ: en, vi.
 
-🧰 Chuẩn bị host (một lần)
+## 🧰 Chuẩn bị host (một lần)
 Phần chuẩn bị host làm một lần mà công cụ không tự làm (xem sách, chương 2–4):
 
 ```bash
@@ -88,7 +88,7 @@ Tải các gói nguồn vào $LFS/sources bằng wget-list-systemd của sách.
 | `esc` | Dừng lệnh đang chạy |
 | `q` | Thoát (trạng thái đã được lưu) |
 
-🌐 Ngôn ngữ
+## 🌐 Ngôn ngữ
 TUI chọn ngôn ngữ giao diện theo biến LFS_TUI_LANG hoặc cờ --lang:
 
 ```bash
@@ -96,7 +96,7 @@ LFS_TUI_LANG=vi sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/bo
 ```
 Mặc định: en. Hỗ trợ: en, vi.
 
-🗂️ Cấu trúc dự án
+## 🗂️ Cấu trúc dự án
 ```text
 lfs-tui/
 ├── pyproject.toml
@@ -109,7 +109,9 @@ lfs-tui/
     ├── state.py      # lfs.state.json để chạy tiếp
     └── i18n.py       # chuỗi en / vi
 ```
-⚠️ Giới hạn đã biết
+
+## ⚠️ Giới hạn đã biết
+
 🚫 Chưa có shell escape — chưa nối PTY thật vào TUI. Cần gõ lệnh trong chroot thì alt-tab sang terminal.
 
 📥 Chưa tự tải gói — tải nguồn bằng wget-list-systemd của sách trước khi bắt đầu.
@@ -118,6 +120,6 @@ lfs-tui/
 
 🔧 Parser còn heuristic — nếu danh sách bước sai, chỉnh phần duyệt tag trong book.py.
 
-📄 Giấy phép
+## 📄 Giấy phép
 
 MIT
