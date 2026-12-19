@@ -7,6 +7,7 @@ from .book import parse_book, Step
 from .chroot import Chroot
 from .runner import run_step
 from .state import load, mark_done
+from .i18n import t
 
 
 class StepItem(ListItem):
@@ -26,11 +27,10 @@ class LfsApp(App):
     #log   { height: 56%; border: solid $accent; }
     """
     BINDINGS = [
-        Binding("q", "quit", "quit"),
-        Binding("r", "run_selected", "run"),
-        Binding("n", "next_undone", "next"),
-        Binding("f", "filter", "filter"),
-        Binding("escape", "interrupt", "stop"),
+        Binding("q", "quit", t("quit")),
+        Binding("r", "run_selected", t("run")),
+        Binding("n", "next_undone", t("next")),
+        Binding("escape", "interrupt", t("stop")),
     ]
 
     def __init__(self, root: str, book_xml: str):
@@ -44,13 +44,13 @@ class LfsApp(App):
     def compose(self) -> ComposeResult:
         with Horizontal():
             with Vertical(id="left"):
-                yield Static(f"{len(self.steps)} steps", id="count")
+                yield Static(t("steps", n=len(self.steps)), id="count")
                 yield ListView(
                     *[StepItem(s, s.id in self.state["done"]) for s in self.steps],
                     id="steps",
                 )
             with Vertical(id="right"):
-                yield Static("select a step", id="head")
+                yield Static(t("select_step"), id="head")
                 yield Static("", id="cmd")
                 yield RichLog(id="log", markup=True)
 
@@ -60,8 +60,9 @@ class LfsApp(App):
         for s in self.steps:
             lv.append(StepItem(s, s.id in self.state["done"]))
         self.query_one("#count", Static).update(
-            f"{sum(1 for s in self.all_steps if s.id in self.state['done'])}"
-            f"/{len(self.all_steps)} done"
+            t("done",
+              done=sum(1 for s in self.all_steps if s.id in self.state["done"]),
+              total=len(self.all_steps))
         )
 
     def on_list_view_highlighted(self, event):
@@ -71,7 +72,7 @@ class LfsApp(App):
         )
         self.query_one("#cmd", Static).update(
             "\n".join(
-                f"$ ({'chroot' if c.is_chroot else 'host'}) {c.text}"
+                f"$ ({t('chroot') if c.is_chroot else t('host')}) {c.text}"
                 for c in step.commands
             )
         )
@@ -89,11 +90,11 @@ class LfsApp(App):
         try:
             ok = run_step(
                 self.chroot, step,
-                on_line=lambda t: self.call_from_thread(log.write, t.rstrip()),
+                on_line=lambda text: self.call_from_thread(log.write, text.rstrip()),
                 on_done=lambda sid: self.call_from_thread(self._done, sid),
             )
             if not ok:
-                log.write("[red]stopped[/]\n")
+                log.write(f"[red]{t('stopped')}[/]\n")
         finally:
             self.running = False
 
@@ -108,21 +109,24 @@ class LfsApp(App):
                 break
 
     def action_filter(self):
-        self.query_one("#log", RichLog).write("(filter stub — type in future)\n")
+        self.query_one("#log", RichLog).write(t("filter_stub") + "\n")
 
     def action_interrupt(self):
         if self.running:
             self.chroot.kill()
             self.running = False
-            self.query_one("#log", RichLog).write("[yellow]killed[/]\n")
+            self.query_one("#log", RichLog).write(f"[yellow]{t('killed')}[/]\n")
 
 
 def main():
-    import argparse
+    import argparse, os
     p = argparse.ArgumentParser()
     p.add_argument("--root", default="/mnt/lfs")
     p.add_argument("--book", required=True)
+    p.add_argument("--lang", choices=("en", "vi"), default=None)
     args = p.parse_args()
+    if args.lang:
+        os.environ["LFS_TUI_LANG"] = args.lang
     with Chroot(args.root):
         LfsApp(args.root, args.book).run()
 
