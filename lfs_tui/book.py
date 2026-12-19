@@ -1,7 +1,7 @@
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree as ET
+import re
 
 
 @dataclass
@@ -29,7 +29,6 @@ def _is_host(title: str) -> bool:
 
 
 def _load_entities(book_dir: Path) -> dict[str, str]:
-    """Read all .ent files in the book and return entity name -> value."""
     ents: dict[str, str] = {}
     if not book_dir.exists():
         return ents
@@ -44,11 +43,33 @@ def _load_entities(book_dir: Path) -> dict[str, str]:
 
 
 def _replace_entities(text: str, ents: dict[str, str]) -> str:
-    """Replace &name; with its value. Leave unknown entities untouched."""
     def repl(m):
         name = m.group(1)
         return ents.get(name, m.group(0))
     return re.sub(r"&([A-Za-z_][\w.-]*);", repl, text)
+
+
+def _strip_doctype(raw: str) -> str:
+    """Remove <!DOCTYPE ...> including internal [...] subset."""
+    out: list[str] = []
+    i, n = 0, len(raw)
+    while i < n:
+        if raw.startswith("<!DOCTYPE", i):
+            j, depth = i, 0
+            while j < n:
+                if raw[j] == "[":
+                    depth += 1
+                elif raw[j] == "]":
+                    depth -= 1
+                elif raw[j] == ">" and depth == 0:
+                    j += 1
+                    break
+                j += 1
+            i = j
+        else:
+            out.append(raw[i])
+            i += 1
+    return "".join(out)
 
 
 def _chapter_files(path: Path) -> list[Path]:
@@ -59,9 +80,7 @@ def _chapter_files(path: Path) -> list[Path]:
 
 def _parse_one(xml_file: Path, ents: dict[str, str]) -> list[Step]:
     raw = xml_file.read_text(errors="ignore")
-    raw = _replace_entities(raw, ents)
-    # Drop the DOCTYPE so ElementTree doesn't try to fetch the external DTD
-    raw = re.sub(r"<!DOCTYPE[^>]*>", "", raw, count=1)
+    raw = _strip_doctype(_replace_entities(raw, ents))
     try:
         root = ET.fromstring(raw)
     except ET.ParseError:
