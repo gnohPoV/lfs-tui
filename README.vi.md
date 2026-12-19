@@ -2,7 +2,7 @@
 
 [🇬🇧 English](README.md) | [🇻🇳 Tiếng Việt](README.vi.md)
 
-Trình cài đặt và chạy từng bước bằng giao diện terminal cho **Linux From Scratch** (LFS). Nó dẫn bạn qua từng chương của sách LFS, chạy lệnh theo đúng thứ tự, hiển thị output trực tiếp và nhớ chỗ bạn đã dừng.
+Trình cài đặt và chạy từng bước bằng giao diện terminal cho **Linux From Scratch** (LFS). Nó dẫn bạn qua từng chương của sách, chạy lệnh theo đúng thứ tự, hiển thị output trực tiếp và nhớ chỗ bạn đã dừng.
 
 > ⚠️ Đang phát triển — parser và cách xử lý chroot sẽ cần tinh chỉnh theo phiên bản sách của bạn.
 
@@ -30,20 +30,19 @@ Chương 5–6 của sách là bức tường thật sự: cross-toolchain, buil
 ## 📦 Cài đặt
 
 ```bash
-git clone https://github.com/<ban>/lfs-tui.git
+git clone https://github.com/gnohPoV/lfs-tui.git
 cd lfs-tui
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e
+pip install -e .
 ```
-
 Lấy sách LFS:
 
 ```bash
 git clone https://git.linuxfromscratch.org/lfs.git ~/lfs-book
 ```
 
-Nếu repo chỉ có XML gốc, render trước (cần xsltproc + docbook-xsl):
+Nếu repo chỉ có XML thô, render trước (cần xsltproc + docbook-xsl):
 
 ```bash
 sudo apt install xsltproc docbook-xsl
@@ -51,14 +50,22 @@ cd ~/lfs-book && make
 ```
 
 🚀 Cách dùng
-
 ```bash
 sudo .venv/bin/lfs-tui \
   --root /mnt/lfs \
   --book ~/lfs-book/book/book/index.xml
 ```
+Chọn ngôn ngữ giao diện qua biến môi trường hoặc --lang:
 
-🧰 Phần chuẩn bị host làm một lần mà công cụ không tự làm (xem sách, chương 2–4):
+```bash
+LFS_TUI_LANG=vi sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/book/index.xml
+# hoặc
+sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/book/index.xml --lang vi
+```
+Mặc định: en. Hỗ trợ: en, vi.
+
+🧰 Chuẩn bị host (một lần)
+Phần chuẩn bị host làm một lần mà công cụ không tự làm (xem sách, chương 2–4):
 
 ```bash
 export LFS=/mnt/lfs
@@ -69,50 +76,45 @@ sudo useradd -s /bin/bash -g lfs -m -k /dev/null lfs
 sudo chown -v lfs $LFS/{usr,var,etc,tools,sources}
 sudo chown -v lfs $LFS
 ```
-
 Tải các gói nguồn vào $LFS/sources bằng wget-list-systemd của sách.
 
 ⌨️ Phím tắt
-
-Phím Tác dụng
-⬆️ / ⬇️ Di chuyển trong danh sách bước
-▶️ r Chạy bước đang chọn
-⏭️ n Nhảy tới bước chưa xong kế tiếp
-⏹️ esc Dừng lệnh đang chạy
-🚪 q Thoát (trạng thái đã được lưu)
+Phím	Tác dụng
+↑ / ↓	Di chuyển trong danh sách bước
+r	Chạy bước đang chọn
+n	Nhảy tới bước chưa xong kế tiếp
+esc	Dừng lệnh đang chạy
+q	Thoát (trạng thái đã được lưu)
 
 🌐 Ngôn ngữ
-
-TUI chọn ngôn ngữ giao diện theo biến LFS_TUI_LANG:
+TUI chọn ngôn ngữ giao diện theo biến LFS_TUI_LANG hoặc cờ --lang:
 
 ```bash
 LFS_TUI_LANG=vi sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/book/index.xml
 ```
-
 Mặc định: en. Hỗ trợ: en, vi.
 
 🗂️ Cấu trúc dự án
-
-```
+```text
 lfs-tui/
 ├── pyproject.toml
 └── lfs_tui/
     ├── __init__.py
     ├── app.py        # Textual app, khung, phím tắt
-    ├── book.py       # DocBook XML → Step
+    ├── book.py       # DocBook XML → Step objects
     ├── chroot.py     # mount / run / kill trong chroot
     ├── runner.py     # chạy từng lệnh của một Step
     ├── state.py      # lfs.state.json để chạy tiếp
     └── i18n.py       # chuỗi en / vi
 ```
-
 ⚠️ Giới hạn đã biết
+🚫 Chưa có shell escape — chưa nối PTY thật vào TUI. Cần gõ lệnh trong chroot thì alt-tab sang terminal.
 
-· 🚫 Chưa có shell escape — chưa nối PTY thật vào TUI. Cần gõ lệnh trong chroot thì alt-tab sang terminal.
-· 📥 Chưa tự tải gói — tải nguồn bằng wget-list-systemd của sách trước khi bắt đầu.
-· ⚙️ Chưa hỗ trợ menuconfig — cấu hình kernel là việc của bạn.
-· 🔧 Parser còn heuristic — nếu danh sách bước sai, chỉnh phần duyệt tag trong book.py.
+📥 Chưa tự tải gói — tải nguồn bằng wget-list-systemd của sách trước khi bắt đầu.
+
+⚙️ Chưa hỗ trợ menuconfig — cấu hình kernel là việc của bạn.
+
+🔧 Parser còn heuristic — nếu danh sách bước sai, chỉnh phần duyệt tag trong book.py.
 
 📄 Giấy phép
-
 MIT
