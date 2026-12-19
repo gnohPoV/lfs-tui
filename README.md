@@ -4,7 +4,7 @@
 
 A terminal UI installer and step-runner for **Linux From Scratch** (LFS). It walks the book chapter by chapter, runs commands in order, streams output, and remembers where you stopped.
 
-> ⚠️ Early development — parser and chroot handling will need tuning against your book version.
+> ⚠️ Early development — parser and chroot handling will need tuning for your book version.
 
 ## ✨ Features
 
@@ -30,19 +30,17 @@ Chapter 5–6 of the book is the wall: the cross-toolchain, built as non-root `l
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/<you>/lfs-tui.git
+git clone https://github.com/gnohPoV/lfs-tui.git
 cd lfs-tui
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e
+pip install -e .
 ```
-
 Get the LFS book:
 
 ```bash
 git clone https://git.linuxfromscratch.org/lfs.git ~/lfs-book
 ```
-
 If the repo only contains raw XML, render it first (needs xsltproc + docbook-xsl):
 
 ```bash
@@ -50,15 +48,25 @@ sudo apt install xsltproc docbook-xsl
 cd ~/lfs-book && make
 ```
 
-🚀 Usage
-
+## 🚀 Usage
 ```bash
 sudo .venv/bin/lfs-tui \
   --root /mnt/lfs \
   --book ~/lfs-book/book/book/index.xml
 ```
+Pick the interface language via env var or --lang:
 
-🧰 One-time host prep the tool does not do for you (see book chapters 2–4):
+```bash
+LFS_TUI_LANG=vi sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/book/index.xml
+```
+or
+```bash
+sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/book/index.xml --lang vi
+```
+Default: en. Supported: en, vi.
+
+## 🧰 One-time host prep
+Host prep the tool does not do for you (see book chapters 2–4):
 
 ```bash
 export LFS=/mnt/lfs
@@ -69,7 +77,6 @@ sudo useradd -s /bin/bash -g lfs -m -k /dev/null lfs
 sudo chown -v lfs $LFS/{usr,var,etc,tools,sources}
 sudo chown -v lfs $LFS
 ```
-
 Download source tarballs into $LFS/sources using the book's wget-list-systemd.
 
 ## ⌨️ Keys
@@ -82,19 +89,16 @@ Download source tarballs into $LFS/sources using the book's wget-list-systemd.
 | `esc` | Kill the running command |
 | `q` | Quit (state saved) |
 
-🌐 Language
-
-TUI picks interface language from LFS_TUI_LANG:
+## 🌐 Language
+The TUI picks its interface language from LFS_TUI_LANG or the --lang flag:
 
 ```bash
 LFS_TUI_LANG=vi sudo .venv/bin/lfs-tui --root /mnt/lfs --book ~/lfs-book/book/book/index.xml
 ```
-
 Default: en. Supported: en, vi.
 
-🗂️ Project layout
-
-```
+## 🗂️ Project layout
+```text
 lfs-tui/
 ├── pyproject.toml
 └── lfs_tui/
@@ -107,13 +111,15 @@ lfs-tui/
     └── i18n.py       # en / vi strings
 ```
 
-⚠️ Known limits
+## ⚠️ Known limits
+🚫 No shell escape yet — a real PTY inside the TUI is not wired up. Alt-tab to a terminal to poke around in the chroot.
 
-· 🚫 No shell escape yet — a real PTY inside the TUI is not wired up. Alt-tab to a terminal to poke around in the chroot.
-· 📥 No package download — fetch sources with the book's wget-list-systemd before starting.
-· ⚙️ No menuconfig helper — kernel configuration is yours to make.
-· 🔧 Parser is heuristic — if steps look wrong, tweak the tag walk in book.py.
+📥 No package download — fetch sources with the book's wget-list-systemd before starting.
 
-📄 License
+⚙️ No menuconfig helper — kernel configuration is yours to make.
+
+🔧 Parser is heuristic — if steps look wrong, tweak the tag walk in book.py.
+
+## 📄 License
 
 MIT
