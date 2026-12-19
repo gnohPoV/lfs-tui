@@ -6,3 +6,6 @@ dependencies = ["textual>=0.80"]
 
 [project.scripts]
 lfs-tui = "lfs_tui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["lfs_tui*"]
