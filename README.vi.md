@@ -117,4 +117,5 @@ lfs-tui/
 🔧 Parser còn heuristic — nếu danh sách bước sai, chỉnh phần duyệt tag trong book.py.
 
 📄 Giấy phép
+
 MIT
