@@ -78,13 +78,15 @@ sudo chown -v lfs $LFS
 ```
 Tải các gói nguồn vào $LFS/sources bằng wget-list-systemd của sách.
 
-⌨️ Phím tắt
-Phím	Tác dụng
-↑ / ↓	Di chuyển trong danh sách bước
-r	Chạy bước đang chọn
-n	Nhảy tới bước chưa xong kế tiếp
-esc	Dừng lệnh đang chạy
-q	Thoát (trạng thái đã được lưu)
+## ⌨️ Phím tắt
+
+| Phím | Tác dụng |
+|---|---|
+| `↑` / `↓` | Di chuyển trong danh sách bước |
+| `r` | Chạy bước đang chọn |
+| `n` | Nhảy tới bước chưa xong kế tiếp |
+| `esc` | Dừng lệnh đang chạy |
+| `q` | Thoát (trạng thái đã được lưu) |
 
 🌐 Ngôn ngữ
 TUI chọn ngôn ngữ giao diện theo biến LFS_TUI_LANG hoặc cờ --lang:
